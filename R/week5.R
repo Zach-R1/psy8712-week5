@@ -15,9 +15,9 @@ Aclean_tbl <- Adata_tbl %>%
   mutate(across(q1:q5, as.integer)) %>%
   left_join(Anotes_tbl, by = "parnum") %>%
   filter(is.na(notes))
-
-
-
-
-
-
+ABclean_tbl <- Bdata_tbl %>%
+  mutate(datadate = parse_date_time(datadate, orders = "b d y HMS")) %>%
+  mutate(across(q1:q10, as.integer)) %>%
+  left_join(Bnotes_tbl, by = "parnum") %>%
+  filter(is.na(notes))
+  
