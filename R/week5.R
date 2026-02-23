@@ -9,12 +9,12 @@ Bnotes_tbl <- read_tsv(file = "../data/Bnotes.txt", col_names = TRUE)
 Bdata_tbl <- read_tsv(file = "../data/Bparticipants.dat", col_names = c("casenum", "parnum", "stimver", "datadate", paste0("q", 1:10)))
 
 # Data Cleaning
-
-
-
-
-
-
+Aclean_tbl <- Adata_tbl %>%
+  separate(qs, into = paste0("q", 1:5), sep = " - ") %>%
+  mutate(datadate = parse_date_time(datadate, orders = "b d y HMS")) %>%
+  mutate(across(q1:q5, as.integer)) %>%
+  left_join(Anotes_tbl, by = "parnum") %>%
+  filter(is.na(notes))
 
 
 
